@@ -1,857 +1,421 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KwanzaControl</title>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      font-family: "Segoe UI", Arial, sans-serif;
-      background: #f1f5f3;
-      color: #17352d;
-      line-height: 1.6;
-      margin: 0;
-      padding: 25px;
-    }
-
-    header {
-      background: linear-gradient(135deg, #087443, #064e36);
-      color: white;
-      padding: 28px;
-      border-radius: 18px;
-      margin-bottom: 24px;
-      box-shadow: 0 8px 24px rgba(6, 78, 54, 0.12);
-    }
-
-    header h1 {
-      font-size: clamp(26px, 4vw, 36px);
-      margin-top: 0;
-    }
-
-    main {
-      width: 100%;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding-bottom: 24px;
-    }
-
-    input, select {
-      min-width: 0;
-      padding: 12px;
-      margin: 5px 0;
-      width: 100%;
-      border: 1px solid #d5dfd8;
-      border-radius: 10px;
-      font: inherit;
-    }
-
-    input:focus, select:focus {
-      outline: 2px solid #16834a;
-      outline-offset: 1px;
-    }
-
-    button {
-      padding: 12px 20px;
-      border: none;
-      border-radius: 10px;
-      background: #087443;
-      color: white;
-      font: inherit;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    button:hover { background: #065c36; }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 24px;
-      margin-top: 30px;
-      align-items: stretch;
-    }
-
-    .card {
-      background: #ffffff;
-      padding: 26px;
-      border-radius: 18px;
-      border: 1px solid #e5e7eb;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-    }
-
-    .card p {
-      color: #64748b;
-      margin-top: 0;
-      font-size: 14px;
-    }
-
-    .card .valor {
-      color: #087443;
-      font-size: 28px;
-      font-weight: 800;
-      margin-top: 10px;
-      letter-spacing: -0.5px;
-    }
-
-    form {
-      background: white;
-      padding: 20px;
-      margin-top: 25px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    }
-
-    #movimentos {
-      background: white;
-      padding: 20px;
-      margin-top: 20px;
-      border-radius: 12px;
-    }
-
-    #lista { overflow-wrap: anywhere; }
-
-    .linha {
-      padding: 12px 0;
-      border-bottom: 1px solid #ddd;
-    }
-
-    .data {
-      color: #64748b;
-      font-size: 13px;
-      margin-left: 8px;
-    }
-
-    .linha button {
-      width: auto;
-      margin-left: 8px;
-      padding: 6px 12px;
-    }
-
-    #relatorio {
-      background: white;
-      padding: 20px;
-      margin-top: 20px;
-      border-radius: 12px;
-    }
-
-    .resumo {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-      margin: 12px 0;
-    }
-
-    .resumo div {
-      background: #f1f5f3;
-      padding: 12px;
-      border-radius: 10px;
-    }
-
-    .resumo span { display: block; font-size: 13px; color: #64748b; }
-    .resumo strong { font-size: 20px; color: #087443; }
-
-    .barra-linha { margin: 8px 0; font-size: 14px; }
-
-    .barra {
-      height: 14px;
-      background: #087443;
-      border-radius: 7px;
-      margin-top: 3px;
-    }
-
-    .exportar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
-
-    .selo {
-      font-size: 12px;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 3px 10px;
-      border-radius: 999px;
-      vertical-align: middle;
-      margin-left: 8px;
-    }
-
-    #fecho {
-      background: white;
-      padding: 20px;
-      margin-top: 20px;
-      border-radius: 12px;
-    }
-
-    .nota, .rodape { color: #64748b; font-size: 13px; }
-    .rodape { text-align: center; margin-top: 24px; }
-
-    @media print {
-      #fecho button { display: none !important; }
-    }
-
-    @media print {
-      form, .cards, .exportar, .filtros, .linha button { display: none !important; }
-      body { background: white; }
-      * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    }
-
-    @media (max-width: 600px) {
-      body { padding: 12px; }
-      header { padding: 20px; border-radius: 14px; }
-      .cards { grid-template-columns: 1fr; gap: 15px; }
-      .card { padding: 20px; }
-      .card .valor { font-size: 24px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KwanzaControl</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Roboto, Arial, sans-serif; background: #f0f4f2; color: #17352d; line-height: 1.5; margin: 0 auto; padding: 22px; max-width: 760px; }
+header { background: linear-gradient(135deg, #087443, #064e36); color: #fff; padding: 28px; border-radius: 22px; margin-bottom: 22px; box-shadow: 0 8px 24px rgba(6,78,54,.15); }
+header h1 { margin: 0 0 14px; font-size: 30px; }
+header p { margin: 0; font-size: 19px; }
+.selo { display: inline-block; background: rgba(255,255,255,.2); font-weight: 700; font-size: 14px; padding: 4px 14px; border-radius: 20px; margin-left: 8px; vertical-align: middle; }
+h2 { font-size: 26px; margin: 8px 0 16px; }
+.cartao { background: #fff; border-radius: 22px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+.cartao h2 { margin-top: 4px; }
+.stat { background: #fff; border: 1px solid #e1e8e4; border-radius: 22px; padding: 22px; margin-bottom: 14px; }
+.cartao .stat { background: #f0f4f2; border: 0; border-radius: 16px; padding: 16px 20px; }
+.stat span { display: block; color: #5b6b7f; font-size: 17px; }
+.stat strong { display: block; font-size: 32px; margin-top: 6px; color: #087443; }
+.stat strong.neg { color: #c0392b; }
+input, select { width: 100%; padding: 16px; border: 1px solid #d3dad6; border-radius: 14px; font-size: 18px; margin-bottom: 14px; background: #fff; color: #17352d; font-family: inherit; }
+select { background: #efefef; }
+label { display: block; font-weight: 600; margin: 4px 0 6px; font-size: 17px; }
+button { background: #087443; color: #fff; border: 0; border-radius: 14px; padding: 16px 24px; font-size: 18px; font-weight: 700; cursor: pointer; margin: 0 8px 12px 0; font-family: inherit; }
+button.cinza { background: #6b7f78; }
+button.ouro { background: #b8860b; }
+button.peq { padding: 10px 18px; font-size: 17px; margin: 0 8px 0 0; }
+.mov { padding: 14px 0; border-bottom: 1px solid #dde3e0; font-size: 19px; }
+.mov small { color: #5b6b7f; font-size: 17px; margin-right: 8px; }
+.mov .bts { margin-top: 8px; }
+.barra-t { font-size: 18px; margin-bottom: 6px; }
+.barra { height: 26px; background: #087443; border-radius: 14px; margin-bottom: 18px; }
+.nota { color: #5b6b7f; font-size: 16px; }
+.erro { color: #c0392b; font-weight: 600; min-height: 22px; }
+.escondido { display: none; }
+#escolha, #acesso, #ficha { margin-top: 30px; }
+body.pago .so-gratuito { display: none; }
+body:not(.pago) .so-pago { display: none; }
+#relatorio { display: none; }
+@media print {
+  body { background: #fff; padding: 0; max-width: none; }
+  body > *:not(#relatorio) { display: none !important; }
+  #relatorio { display: block !important; padding: 16px; font-size: 14px; }
+  #relatorio table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  #relatorio th, #relatorio td { text-align: left; border-bottom: 1px solid #999; padding: 6px 4px; }
+}
+</style>
 </head>
 <body>
 
+<!-- ESCOLHA DA VERSÃO -->
+<div id="escolha" class="cartao">
+  <h2>KwanzaControl</h2>
+  <p>Controla o dinheiro do teu negócio. Escolhe a versão que queres usar.</p>
+  <button onclick="iniciar('gratuito')">Versão gratuita</button>
+  <button class="ouro" onclick="abrirAcesso()">Versão paga - 2.000 Kz/mês</button>
+</div>
+
+<!-- CÓDIGO DE ACESSO -->
+<div id="acesso" class="cartao escondido">
+  <h2>Versão paga</h2>
+  <p>Introduz o teu código de acesso.</p>
+  <input type="password" id="codigo" placeholder="Código de acesso">
+  <p class="erro" id="erroAcesso"></p>
+  <button onclick="entrar()">Entrar</button>
+  <button class="cinza" onclick="mostrar('escolha')">Voltar</button>
+</div>
+
+<!-- FICHA DE CADASTRO -->
+<div id="ficha" class="cartao escondido">
+  <h2>Ficha de cadastro</h2>
+  <p>Preenche os dados do teu negócio para começar.</p>
+  <label for="fNome">Nome do negócio *</label>
+  <input type="text" id="fNome" placeholder="Ex.: Loja da Maria">
+  <label for="fDono">Nome do proprietário *</label>
+  <input type="text" id="fDono" placeholder="O teu nome">
+  <label for="fTel">Telefone / WhatsApp</label>
+  <input type="tel" id="fTel" placeholder="Ex.: 923 000 000">
+  <label for="fLocal">Cidade / Província</label>
+  <input type="text" id="fLocal" placeholder="Ex.: Luanda">
+  <label for="fTipo">Tipo de negócio</label>
+  <select id="fTipo">
+    <option>Comércio</option><option>Serviços</option><option>Restauração</option>
+    <option>Agricultura</option><option>Transporte</option><option>Outro</option>
+  </select>
+  <p class="erro" id="erroFicha"></p>
+  <button onclick="guardarFicha()">Guardar e entrar</button>
+  <button class="cinza" id="btCancelarFicha" onclick="mostrar('app')" style="display:none">Cancelar</button>
+</div>
+
+<!-- APLICAÇÃO -->
+<div id="app" class="escondido">
   <header>
-    <h1>KwanzaControl <span class="selo">Versão gratuita</span></h1>
+    <h1>KwanzaControl <span class="selo" id="selo">Versão gratuita</span></h1>
     <p>Controla o dinheiro do teu negócio.</p>
   </header>
 
-  <section id="cadastro" hidden>
-    <h2>Ficha de cadastro</h2>
-    <p>Preenche os teus dados para começar.</p>
-
-    <form id="fichaForm">
-      <label for="f_nome">Nome completo</label>
-      <input id="f_nome" type="text" required>
-
-      <label for="f_negocio">Nome do negócio</label>
-      <input id="f_negocio" type="text" required>
-
-      <label for="f_tipoNeg">Tipo de negócio</label>
-      <select id="f_tipoNeg" required>
-        <option value="">Escolhe...</option>
-        <option>Comércio / loja</option>
-        <option>Restaurante / comida</option>
-        <option>Serviços</option>
-        <option>Transporte / táxi</option>
-        <option>Agricultura</option>
-        <option>Salão / beleza</option>
-        <option>Outro</option>
-      </select>
-
-      <label for="f_tel">Telefone</label>
-      <input id="f_tel" type="tel" required>
-
-      <label for="f_prov">Província</label>
-      <select id="f_prov" required>
-        <option value="">Escolhe...</option>
-        <option>Luanda</option>
-        <option>Bengo</option>
-        <option>Benguela</option>
-        <option>Bié</option>
-        <option>Cabinda</option>
-        <option>Cuando</option>
-        <option>Cubango</option>
-        <option>Cuanza Norte</option>
-        <option>Cuanza Sul</option>
-        <option>Cunene</option>
-        <option>Huambo</option>
-        <option>Huíla</option>
-        <option>Icolo e Bengo</option>
-        <option>Lunda Norte</option>
-        <option>Lunda Sul</option>
-        <option>Malanje</option>
-        <option>Moxico</option>
-        <option>Moxico Leste</option>
-        <option>Namibe</option>
-        <option>Uíge</option>
-        <option>Zaire</option>
-      </select>
-
-      <label for="f_mun">Município (opcional)</label>
-      <input id="f_mun" type="text">
-
-      <button type="submit">Guardar e começar</button>
-    </form>
-  </section>
-
-  <main id="app" hidden>
-    <h2>O meu negócio</h2>
-
-    <section class="cards">
-      <div class="card">
-        <p>Saldo atual</p>
-        <div class="valor" id="saldo">0 Kz</div>
-      </div>
-
-      <div class="card">
-        <p>Receitas</p>
-        <div class="valor" id="receitas">0 Kz</div>
-      </div>
-
-      <div class="card">
-        <p>Despesas</p>
-        <div class="valor" id="despesas">0 Kz</div>
-      </div>
-    </section>
-
-    <form id="formulario">
-      <input id="descricao" placeholder="Descrição" required>
-
-      <select id="tipo">
-        <option value="receita">Receita</option>
-        <option value="despesa">Despesa</option>
-      </select>
-
-      <select id="categoria"></select>
-
-      <select id="conta">
-        <option>Negócio</option>
-        <option>Pessoal</option>
-      </select>
-
-      <input id="valor" type="number" min="1" placeholder="Valor em Kz" required>
-
-      <button type="submit">Registar</button>
-    </form>
-
-    <section id="relatorio">
-      <h2>Resumo e filtros</h2>
-
-      <div class="filtros">
-        <label for="fMes">Mês (deixa vazio para ver todos)</label>
-        <input id="fMes" type="month">
-        <input id="fPesquisa" type="search" placeholder="Pesquisar movimentos...">
-        <select id="fCategoria"></select>
-        <select id="fConta">
-          <option value="">Todas as contas</option>
-          <option>Negócio</option>
-          <option>Pessoal</option>
-        </select>
-      </div>
-
-      <div class="resumo">
-        <div><span>Receitas</span><strong id="rReceitas">0 Kz</strong></div>
-        <div><span>Despesas</span><strong id="rDespesas">0 Kz</strong></div>
-        <div><span>Saldo</span><strong id="rSaldo">0 Kz</strong></div>
-      </div>
-
-      <div class="resumo">
-        <div><span>Saldo do negócio</span><strong id="rNegocio">0 Kz</strong></div>
-        <div><span>Saldo pessoal</span><strong id="rPessoal">0 Kz</strong></div>
-        <div><span>Previsão para 30 dias</span><strong id="rPrevisao">-</strong></div>
-      </div>
-      <p id="previsaoNota" class="nota"></p>
-
-      <h3>Despesas por categoria</h3>
-      <div id="grafico"></div>
-
-      <div class="exportar">
-        <button type="button" onclick="exportarExcel()">Exportar para Excel</button>
-        <button type="button" onclick="exportarPDF()">Exportar para PDF</button>
-      </div>
-    </section>
-
-    <section id="fecho">
-      <h2>Fecho diário</h2>
-      <p id="fechoResumo">Clica no botão para fechar o dia de hoje.</p>
-      <button type="button" onclick="fecharDia()">Fechar o dia de hoje</button>
-      <h3>Fechos anteriores</h3>
-      <div id="listaFechos"></div>
-    </section>
-
-    <section id="movimentos">
-      <h2>Movimentos recentes</h2>
-      <div id="lista"></div>
-    </section>
-  </main>
-
-  <p class="rodape">Versão gratuita do KwanzaControl. Em breve: versão paga com mais funcionalidades.</p>
-
-  <script>
-    let receitas = 0;
-    let despesas = 0;
-    let movimentos = [];
-    let fechos = [];
-
-    function formatar(valor) {
-      return valor.toLocaleString("pt-PT") + " Kz";
-    }
-
-    function atualizar() {
-      document.getElementById("saldo").textContent = formatar(receitas - despesas);
-      document.getElementById("receitas").textContent = formatar(receitas);
-      document.getElementById("despesas").textContent = formatar(despesas);
-    }
-
-    function guardarDados() {
-      localStorage.setItem("kwanzaControl", JSON.stringify({
-        receitas: receitas,
-        despesas: despesas,
-        movimentos: movimentos,
-        fechos: fechos
-      }));
-    }
-
-    const CATEGORIAS = {
-      receita: ["Vendas", "Serviços", "Outras receitas"],
-      despesa: ["Compras / mercadoria", "Transporte", "Renda", "Salários", "Água / luz / internet", "Outras despesas"]
-    };
-
-    function preencherCategorias() {
-      const tipo = document.getElementById("tipo").value;
-      const sel = document.getElementById("categoria");
-      sel.innerHTML = "";
-      CATEGORIAS[tipo].forEach(function(c) {
-        const o = document.createElement("option");
-        o.textContent = c;
-        sel.appendChild(o);
-      });
-    }
-
-    function preencherFiltroCategorias() {
-      const sel = document.getElementById("fCategoria");
-      sel.innerHTML = "";
-      const todas = document.createElement("option");
-      todas.value = "";
-      todas.textContent = "Todas as categorias";
-      sel.appendChild(todas);
-      CATEGORIAS.receita.concat(CATEGORIAS.despesa, ["Sem categoria"]).forEach(function(c) {
-        const o = document.createElement("option");
-        o.textContent = c;
-        sel.appendChild(o);
-      });
-    }
-
-    function passaFiltro(m) {
-      const mes = document.getElementById("fMes").value;
-      const cat = document.getElementById("fCategoria").value;
-
-      if (mes) {
-        if (!m.data) return false;
-        const d = new Date(m.data);
-        const ym = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
-        if (ym !== mes) return false;
-      }
-
-      if (cat && (m.categoria || "Sem categoria") !== cat) return false;
-
-      const conta = document.getElementById("fConta").value;
-      if (conta && (m.conta || "Negócio") !== conta) return false;
-
-      const q = document.getElementById("fPesquisa").value.trim().toLowerCase();
-      if (q) {
-        const texto = (m.descricao + " " + (m.categoria || "")).toLowerCase();
-        if (texto.indexOf(q) === -1) return false;
-      }
-
-      return true;
-    }
-
-    function renderResumo() {
-      const lista = movimentos.filter(passaFiltro);
-      let r = 0;
-      let d = 0;
-      const porCat = {};
-
-      lista.forEach(function(m) {
-        const v = Number(m.valor);
-        if (m.tipo === "receita") {
-          r += v;
-        } else {
-          d += v;
-          const c = m.categoria || "Sem categoria";
-          porCat[c] = (porCat[c] || 0) + v;
-        }
-      });
-
-      document.getElementById("rReceitas").textContent = formatar(r);
-      document.getElementById("rDespesas").textContent = formatar(d);
-      document.getElementById("rSaldo").textContent = formatar(r - d);
-      renderExtras();
-
-      const grafico = document.getElementById("grafico");
-      grafico.innerHTML = "";
-
-      const nomes = Object.keys(porCat).sort(function(a, b) {
-        return porCat[b] - porCat[a];
-      });
-
-      if (nomes.length === 0) {
-        grafico.textContent = "Sem despesas neste período.";
-        return;
-      }
-
-      const max = porCat[nomes[0]];
-
-      nomes.forEach(function(c) {
-        const linha = document.createElement("div");
-        linha.className = "barra-linha";
-
-        const nome = document.createElement("span");
-        nome.textContent = c + " - " + formatar(porCat[c]);
-
-        const barra = document.createElement("div");
-        barra.className = "barra";
-        barra.style.width = (porCat[c] / max * 100) + "%";
-
-        linha.appendChild(nome);
-        linha.appendChild(barra);
-        grafico.appendChild(linha);
-      });
-    }
-
-    function renderExtras() {
-      let neg = 0;
-      let pes = 0;
-
-      movimentos.forEach(function(m) {
-        const v = (m.tipo === "receita" ? 1 : -1) * Number(m.valor);
-        if ((m.conta || "Negócio") === "Pessoal") {
-          pes += v;
-        } else {
-          neg += v;
-        }
-      });
-
-      document.getElementById("rNegocio").textContent = formatar(neg);
-      document.getElementById("rPessoal").textContent = formatar(pes);
-
-      // Previsão básica: ritmo dos últimos 30 dias
-      const agora = new Date();
-      const limite = new Date(agora.getTime() - 30 * 24 * 60 * 60 * 1000);
-      let liquido = 0;
-      let maisAntigo = agora;
-
-      movimentos.forEach(function(m) {
-        if (!m.data) return;
-        const d = new Date(m.data);
-        if (d < limite) return;
-        liquido += (m.tipo === "receita" ? 1 : -1) * Number(m.valor);
-        if (d < maisAntigo) maisAntigo = d;
-      });
-
-      const nota = document.getElementById("previsaoNota");
-
-      if (maisAntigo === agora) {
-        document.getElementById("rPrevisao").textContent = "-";
-        nota.textContent = "Previsão: ainda não há movimentos com data nos últimos 30 dias.";
-        return;
-      }
-
-      const dias = Math.max(7, Math.ceil((agora - maisAntigo) / 86400000));
-      const previsto = (receitas - despesas) + (liquido / dias) * 30;
-
-      document.getElementById("rPrevisao").textContent = formatar(Math.round(previsto));
-      nota.textContent = "Estimativa simples: mantém o ritmo dos últimos " + dias + " dias. Não é garantia.";
-    }
-
-    function diaDe(data) {
-      const x = new Date(data);
-      return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0");
-    }
-
-    function fecharDia() {
-      const dia = diaDe(new Date());
-      let r = 0;
-      let d = 0;
-      let n = 0;
-
-      movimentos.forEach(function(m) {
-        if (!m.data || diaDe(m.data) !== dia) return;
-        n++;
-        if (m.tipo === "receita") {
-          r += Number(m.valor);
-        } else {
-          d += Number(m.valor);
-        }
-      });
-
-      if (n === 0) {
-        alert("Hoje ainda não há movimentos para fechar.");
-        return;
-      }
-
-      fechos = fechos.filter(function(f) { return f.dia !== dia; });
-      fechos.push({ dia: dia, receitas: r, despesas: d, saldo: r - d, movimentos: n });
-
-      guardarDados();
-      mostrarFechos();
-    }
-
-    function mostrarFechos() {
-      const lista = document.getElementById("listaFechos");
-      lista.innerHTML = "";
-
-      const hoje = diaDe(new Date());
-      const f0 = fechos.find(function(f) { return f.dia === hoje; });
-
-      document.getElementById("fechoResumo").textContent = f0
-        ? "Hoje fechado: receitas " + formatar(f0.receitas) + ", despesas " + formatar(f0.despesas) + ", saldo do dia " + formatar(f0.saldo) + "."
-        : "Clica no botão para fechar o dia de hoje.";
-
-      fechos.slice().sort(function(a, b) {
-        return a.dia < b.dia ? 1 : -1;
-      }).forEach(function(f) {
-        const linha = document.createElement("div");
-        linha.className = "linha";
-        linha.textContent = f.dia.split("-").reverse().join("/") +
-          " - receitas " + formatar(f.receitas) +
-          ", despesas " + formatar(f.despesas) +
-          ", saldo " + formatar(f.saldo) +
-          " (" + f.movimentos + " mov.)";
-        lista.appendChild(linha);
-      });
-    }
-
-    function exportarExcel() {
-      const lista = movimentos.filter(passaFiltro);
-
-      if (lista.length === 0) {
-        alert("Não há movimentos para exportar.");
-        return;
-      }
-
-      const linhas = [["Data", "Descrição", "Tipo", "Categoria", "Conta", "Valor (Kz)"]];
-
-      lista.forEach(function(m) {
-        linhas.push([
-          m.data ? new Date(m.data).toLocaleDateString("pt-PT") : "",
-          m.descricao,
-          m.tipo,
-          m.categoria || "Sem categoria",
-          m.conta || "Negócio",
-          m.valor
-        ]);
-      });
-
-      const csv = linhas.map(function(l) {
-        return l.map(function(c) {
-          return '"' + String(c).replace(/"/g, '""') + '"';
-        }).join(";");
-      }).join("\r\n");
-
-      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "kwanzacontrol.csv";
-      a.click();
-    }
-
-    function exportarPDF() {
-      window.print();
-    }
-
-    function mostrarMovimentos() {
-      const lista = document.getElementById("lista");
-      lista.innerHTML = "";
-
-      movimentos.filter(passaFiltro).forEach(function(movimento) {
-        const linha = document.createElement("div");
-        linha.className = "linha";
-
-        const texto = document.createElement("span");
-        texto.textContent =
-          movimento.descricao + " (" + (movimento.categoria || "Sem categoria") + ", " + (movimento.conta || "Negócio") + ") - " +
-          (movimento.tipo === "receita" ? "+" : "-") +
-          formatar(movimento.valor);
-
-        const editar = document.createElement("button");
-        editar.textContent = "Editar";
-        editar.onclick = function() { editarMovimento(movimento.id); };
-
-        const apagar = document.createElement("button");
-        apagar.textContent = "Apagar";
-        apagar.onclick = function() { apagarMovimento(movimento.id); };
-
-        linha.appendChild(texto);
-
-        if (movimento.data) {
-          const dataTexto = document.createElement("span");
-          dataTexto.className = "data";
-          dataTexto.textContent = new Date(movimento.data).toLocaleDateString("pt-PT");
-          linha.appendChild(dataTexto);
-        }
-
-        linha.appendChild(editar);
-        linha.appendChild(apagar);
-
-        lista.prepend(linha);
-      });
-
-      renderResumo();
-    }
-
-    document.getElementById("formulario")
-      .addEventListener("submit", function(event) {
-        event.preventDefault();
-
-        const descricao = document.getElementById("descricao").value.trim();
-        const valor = Number(document.getElementById("valor").value);
-        const tipo = document.getElementById("tipo").value;
-
-        if (!descricao || !Number.isFinite(valor) || valor <= 0) {
-          alert("Introduz uma descrição e um valor válido.");
-          return;
-        }
-
-        if (tipo === "receita") {
-          receitas += valor;
-        } else {
-          despesas += valor;
-        }
-
-        movimentos.push({
-          id: Date.now(),
-          descricao: descricao,
-          valor: valor,
-          tipo: tipo,
-          categoria: document.getElementById("categoria").value,
-          conta: document.getElementById("conta").value,
-          data: new Date().toISOString()
-        });
-
-        mostrarMovimentos();
-        guardarDados();
-        atualizar();
-        this.reset();
-        preencherCategorias();
-      });
-
-    function editarMovimento(id) {
-      const movimento = movimentos.find(m => m.id === id);
-      if (!movimento) return;
-
-      const novaDescricao = prompt("Nova descrição:", movimento.descricao);
-      if (novaDescricao === null) return;
-
-      const novoValorTexto = prompt("Novo valor:", movimento.valor);
-      if (novoValorTexto === null) return;
-
-      const novoValor = Number(novoValorTexto.replace(",", "."));
-
-      if (!novaDescricao.trim() || !Number.isFinite(novoValor) || novoValor <= 0) {
-        alert("Introduz uma descrição e um valor válido.");
-        return;
-      }
-
-      const novoTipo = prompt("Escreve receita ou despesa:", movimento.tipo);
-      if (novoTipo === null) return;
-
-      const tipo = novoTipo.trim().toLowerCase();
-
-      if (tipo !== "receita" && tipo !== "despesa") {
-        alert("Tipo inválido.");
-        return;
-      }
-
-      if (movimento.tipo === "receita") {
-        receitas -= Number(movimento.valor);
-      } else {
-        despesas -= Number(movimento.valor);
-      }
-
-      movimento.descricao = novaDescricao.trim();
-      movimento.valor = novoValor;
-      if (movimento.tipo !== tipo) {
-        movimento.categoria = CATEGORIAS[tipo][CATEGORIAS[tipo].length - 1];
-      }
-      movimento.tipo = tipo;
-
-      if (tipo === "receita") {
-        receitas += novoValor;
-      } else {
-        despesas += novoValor;
-      }
-
-      mostrarMovimentos();
-      guardarDados();
-      atualizar();
-    }
-
-    function apagarMovimento(id) {
-      const movimento = movimentos.find(m => m.id === id);
-      if (!movimento) return;
-
-      if (!confirm("Tens a certeza que desejas apagar este movimento?")) {
-        return;
-      }
-
-      if (movimento.tipo === "receita") {
-        receitas -= Number(movimento.valor);
-      } else {
-        despesas -= Number(movimento.valor);
-      }
-
-      movimentos = movimentos.filter(m => m.id !== id);
-
-      mostrarMovimentos();
-      guardarDados();
-      atualizar();
-    }
-
-    preencherCategorias();
-    preencherFiltroCategorias();
-    document.getElementById("tipo").addEventListener("change", preencherCategorias);
-    document.getElementById("fMes").addEventListener("change", mostrarMovimentos);
-    document.getElementById("fCategoria").addEventListener("change", mostrarMovimentos);
-    document.getElementById("fConta").addEventListener("change", mostrarMovimentos);
-    document.getElementById("fPesquisa").addEventListener("input", mostrarMovimentos);
-
-    // Carregar dados guardados
-    const dadosGuardados = localStorage.getItem("kwanzaControl");
-
-    if (dadosGuardados) {
-      const dados = JSON.parse(dadosGuardados);
-
-      receitas = dados.receitas ?? 0;
-      despesas = dados.despesas ?? 0;
-      movimentos = Array.isArray(dados.movimentos) ? dados.movimentos : [];
-      fechos = Array.isArray(dados.fechos) ? dados.fechos : [];
-    }
-
-    mostrarMovimentos();
-    atualizar();
-    mostrarFechos();
-
-    // Ficha de cadastro
-    const FKEY = "kwanzacontrol_ficha";
-
-    const cadastro = document.getElementById("cadastro");
-    const app = document.getElementById("app");
-    const fichaForm = document.getElementById("fichaForm");
-
-    function abrirAplicacao() {
-      cadastro.hidden = true;
-      app.hidden = false;
-    }
-
-    function abrirCadastro() {
-      cadastro.hidden = false;
-      app.hidden = true;
-    }
-
-    fichaForm.addEventListener("submit", function(event) {
-      event.preventDefault();
-
-      const ficha = {
-        nome: document.getElementById("f_nome").value,
-        negocio: document.getElementById("f_negocio").value,
-        tipo: document.getElementById("f_tipoNeg").value,
-        telefone: document.getElementById("f_tel").value,
-        provincia: document.getElementById("f_prov").value,
-        municipio: document.getElementById("f_mun").value
-      };
-
-      localStorage.setItem(FKEY, JSON.stringify(ficha));
-
-      abrirAplicacao();
-    });
-
-    if (localStorage.getItem(FKEY)) {
-      abrirAplicacao();
-    } else {
-      abrirCadastro();
-    }
-  </script>
+  <h2 id="tituloNegocio">O meu negócio</h2>
+  <div class="stat"><span>Saldo atual</span><strong id="tSaldo">0 Kz</strong></div>
+  <div class="stat"><span>Receitas</span><strong id="tRec">0 Kz</strong></div>
+  <div class="stat"><span>Despesas</span><strong class="neg" id="tDes">0 Kz</strong></div>
+
+  <div class="cartao">
+    <input type="text" id="desc" placeholder="Descrição">
+    <select id="tipo" onchange="mudarTipo()">
+      <option value="receita">Receita</option>
+      <option value="despesa">Despesa</option>
+    </select>
+    <select id="cat"></select>
+    <select id="conta">
+      <option>Negócio</option>
+      <option>Pessoal</option>
+    </select>
+    <input type="number" id="valor" min="0" inputmode="decimal" placeholder="Valor em Kz">
+    <button id="btReg" onclick="registar()">Registar</button>
+    <button class="cinza" id="btCanc" onclick="limparForm()" style="display:none">Cancelar</button>
+  </div>
+
+  <div class="cartao">
+    <h2>Resumo e filtros</h2>
+    <label for="fMes">Mês (deixa vazio para ver todos)</label>
+    <select id="fMes" onchange="render()"></select>
+    <input type="text" id="fBusca" placeholder="Pesquisar movimentos..." oninput="render()">
+    <select id="fCat" onchange="render()"></select>
+    <select id="fConta" onchange="render()">
+      <option value="">Todas as contas</option>
+      <option>Negócio</option>
+      <option>Pessoal</option>
+    </select>
+    <div class="stat"><span>Receitas</span><strong id="sRec">0 Kz</strong></div>
+    <div class="stat"><span>Despesas</span><strong class="neg" id="sDes">0 Kz</strong></div>
+    <div class="stat"><span>Saldo</span><strong id="sSaldo">0 Kz</strong></div>
+    <div class="stat"><span>Saldo do negócio</span><strong id="sNeg">0 Kz</strong></div>
+    <div class="stat"><span>Saldo pessoal</span><strong id="sPes">0 Kz</strong></div>
+    <div class="stat"><span>Previsão para 30 dias</span><strong id="sPrev">0 Kz</strong></div>
+    <p class="nota">Estimativa simples: mantém o ritmo dos últimos 7 dias. Não é garantia.</p>
+
+    <h2>Despesas por categoria</h2>
+    <div id="barras"></div>
+
+    <div class="so-pago">
+      <button onclick="exportarExcel()">Exportar para Excel</button>
+      <button onclick="exportarPDF()">Exportar para PDF</button>
+    </div>
+    <div class="so-gratuito">
+      <p class="nota">Exportar para Excel e PDF, relatório mensal e cópia de segurança estão disponíveis na versão paga (2.000 Kz/mês).</p>
+      <button class="ouro" onclick="abrirAcesso()">Passar para a versão paga</button>
+    </div>
+  </div>
+
+  <div class="cartao so-pago">
+    <h2>Relatório mensal</h2>
+    <label for="mesRel">Escolhe o mês</label>
+    <input type="month" id="mesRel">
+    <button onclick="relatorioMensal()">Gerar relatório em PDF</button>
+    <p class="nota">Vai abrir a janela de impressão. Escolhe “Guardar como PDF”.</p>
+  </div>
+
+  <div class="cartao so-pago">
+    <h2>Cópia de segurança</h2>
+    <p class="nota">Guarda um ficheiro com todos os teus dados. Podes restaurá-lo noutro telemóvel ou computador.</p>
+    <button onclick="guardarCopia()">Guardar cópia de segurança</button>
+    <button class="cinza" onclick="document.getElementById('arquivo').click()">Restaurar cópia</button>
+    <input type="file" id="arquivo" accept=".json,application/json" class="escondido">
+  </div>
+
+  <div class="cartao">
+    <h2>Fecho diário</h2>
+    <p>Clica no botão para fechar o dia de hoje.</p>
+    <button onclick="fecharDia()">Fechar o dia de hoje</button>
+    <h2 style="font-size:22px">Fechos anteriores</h2>
+    <div id="fechos"></div>
+  </div>
+
+  <div class="cartao">
+    <h2>Movimentos recentes</h2>
+    <div id="lista"></div>
+  </div>
+
+  <p class="nota" style="text-align:center">
+    <span class="so-gratuito">Versão gratuita do KwanzaControl.</span>
+    <span class="so-pago">Versão paga do KwanzaControl.</span>
+  </p>
+  <p style="text-align:center">
+    <button class="cinza peq" onclick="abrirFicha(true)">Editar ficha de cadastro</button>
+    <button class="cinza peq" onclick="sair()">Sair</button>
+  </p>
+</div>
+
+<div id="relatorio"></div>
+
+<script>
+// CÓDIGO DE ACESSO da versão paga: troca aqui pelo código que quiseres dar ao cliente
+var CODIGO_ACESSO = "KWANZA2026";
+var CATS = {
+  receita: ["Vendas", "Serviços", "Outras receitas"],
+  despesa: ["Compras / mercadoria", "Salários", "Renda", "Transporte", "Outras despesas"]
+};
+var MESES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+var movs = [], fechos = [], ficha = null, editId = null, planoAtual = "";
+
+function $(i) { return document.getElementById(i); }
+function ler(k, def) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } }
+function gravar() {
+  try {
+    localStorage.setItem("kc_movs", JSON.stringify(movs));
+    localStorage.setItem("kc_fechos", JSON.stringify(fechos));
+    localStorage.setItem("kc_ficha", JSON.stringify(ficha));
+  } catch (e) { alert("Não foi possível guardar os dados neste navegador."); }
+}
+function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function kz(n) { return Number(n).toLocaleString("pt-PT") + " Kz"; }
+function hoje() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+function dmy(s) { var p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+function nomeMes(m) { var p = m.split("-"); return MESES[parseInt(p[1], 10) - 1] + " " + p[0]; }
+function soma(l) { var r = 0, d = 0; l.forEach(function (m) { if (m.tipo === "receita") r += m.valor; else d += m.valor; }); return { r: r, d: d }; }
+function mostrarValor(id, v) { var e = $(id); e.textContent = kz(v); e.className = v < 0 ? "neg" : ""; }
+
+/* ---------- ecrãs ---------- */
+function mostrar(id) {
+  ["escolha", "acesso", "ficha", "app"].forEach(function (x) { $(x).classList.toggle("escondido", x !== id); });
+  window.scrollTo(0, 0);
+}
+function abrirAcesso() { $("codigo").value = ""; $("erroAcesso").textContent = ""; mostrar("acesso"); }
+function entrar() {
+  if ($("codigo").value === CODIGO_ACESSO) iniciar("pago");
+  else $("erroAcesso").textContent = "Código incorreto.";
+}
+function iniciar(p) {
+  planoAtual = p;
+  try { sessionStorage.setItem("kc_plano", p); } catch (e) {}
+  document.body.classList.toggle("pago", p === "pago");
+  movs = ler("kc_movs", []); fechos = ler("kc_fechos", []); ficha = ler("kc_ficha", null);
+  if (!ficha) abrirFicha(false); else abrirApp();
+}
+function sair() { try { sessionStorage.removeItem("kc_plano"); } catch (e) {} location.reload(); }
+
+/* ---------- ficha de cadastro ---------- */
+function abrirFicha(editar) {
+  var f = ficha || {};
+  $("fNome").value = f.nome || ""; $("fDono").value = f.dono || ""; $("fTel").value = f.tel || "";
+  $("fLocal").value = f.local || ""; $("fTipo").value = f.tipo || "Comércio";
+  $("erroFicha").textContent = "";
+  $("btCancelarFicha").style.display = editar ? "inline-block" : "none";
+  mostrar("ficha");
+}
+function guardarFicha() {
+  var nome = $("fNome").value.trim(), dono = $("fDono").value.trim();
+  if (!nome || !dono) { $("erroFicha").textContent = "Preenche o nome do negócio e o nome do proprietário."; return; }
+  ficha = { nome: nome, dono: dono, tel: $("fTel").value.trim(), local: $("fLocal").value.trim(), tipo: $("fTipo").value };
+  gravar(); abrirApp();
+}
+
+/* ---------- aplicação ---------- */
+function abrirApp() {
+  $("selo").textContent = planoAtual === "pago" ? "Versão paga" : "Versão gratuita";
+  $("tituloNegocio").textContent = "O meu negócio - " + ficha.nome;
+  $("mesRel").value = hoje().slice(0, 7);
+  var todas = CATS.receita.concat(CATS.despesa);
+  $("fCat").innerHTML = "<option value=''>Todas as categorias</option>" + todas.map(function (c) { return "<option>" + esc(c) + "</option>"; }).join("");
+  mudarTipo(); mostrar("app"); render();
+}
+function mudarTipo(cat) {
+  $("cat").innerHTML = CATS[$("tipo").value].map(function (c) { return "<option>" + esc(c) + "</option>"; }).join("");
+  if (cat) $("cat").value = cat;
+}
+function limparForm() {
+  editId = null; $("desc").value = ""; $("valor").value = ""; $("tipo").value = "receita"; $("conta").value = "Negócio";
+  mudarTipo(); $("btReg").textContent = "Registar"; $("btCanc").style.display = "none";
+}
+function registar() {
+  var desc = $("desc").value.trim(), v = parseFloat($("valor").value);
+  if (!desc || isNaN(v) || v <= 0) { alert("Preenche a descrição e um valor maior que zero."); return; }
+  var o = { desc: desc, tipo: $("tipo").value, cat: $("cat").value, conta: $("conta").value, valor: v };
+  if (editId) {
+    movs.forEach(function (m) { if (m.id === editId) Object.assign(m, o); });
+  } else {
+    o.id = Date.now(); o.data = hoje(); movs.push(o);
+  }
+  gravar(); limparForm(); render();
+}
+function editar(id) {
+  var m = movs.filter(function (x) { return x.id === id; })[0];
+  if (!m) return;
+  editId = id; $("desc").value = m.desc; $("tipo").value = m.tipo; mudarTipo(m.cat);
+  $("conta").value = m.conta; $("valor").value = m.valor;
+  $("btReg").textContent = "Guardar alterações"; $("btCanc").style.display = "inline-block";
+  window.scrollTo(0, 400);
+}
+function apagar(id) {
+  if (!confirm("Apagar este movimento?")) return;
+  movs = movs.filter(function (x) { return x.id !== id; }); gravar(); render();
+}
+
+function filtrados() {
+  var m = $("fMes").value, q = $("fBusca").value.toLowerCase(), c = $("fCat").value, a = $("fConta").value;
+  return movs.filter(function (x) {
+    return (!m || x.data.slice(0, 7) === m) && (!q || x.desc.toLowerCase().indexOf(q) > -1) && (!c || x.cat === c) && (!a || x.conta === a);
+  });
+}
+
+function render() {
+  // meses disponíveis
+  var atual = $("fMes").value, meses = [];
+  movs.forEach(function (m) { var k = m.data.slice(0, 7); if (meses.indexOf(k) < 0) meses.push(k); });
+  meses.sort().reverse();
+  $("fMes").innerHTML = "<option value=''></option>" + meses.map(function (k) { return "<option value='" + k + "'>" + nomeMes(k) + "</option>"; }).join("");
+  $("fMes").value = meses.indexOf(atual) > -1 ? atual : "";
+
+  // totais gerais
+  var t = soma(movs), saldo = t.r - t.d;
+  mostrarValor("tSaldo", saldo); $("tRec").textContent = kz(t.r); $("tDes").textContent = kz(t.d);
+
+  // resumo filtrado
+  var f = filtrados(), s = soma(f);
+  $("sRec").textContent = kz(s.r); $("sDes").textContent = kz(s.d); mostrarValor("sSaldo", s.r - s.d);
+  var n = soma(f.filter(function (x) { return x.conta === "Negócio"; })), p = soma(f.filter(function (x) { return x.conta === "Pessoal"; }));
+  mostrarValor("sNeg", n.r - n.d); mostrarValor("sPes", p.r - p.d);
+
+  // previsão: ritmo dos últimos 7 dias
+  var lim = new Date(); lim.setDate(lim.getDate() - 6);
+  var limS = lim.getFullYear() + "-" + ("0" + (lim.getMonth() + 1)).slice(-2) + "-" + ("0" + lim.getDate()).slice(-2);
+  var u = soma(movs.filter(function (x) { return x.data >= limS; }));
+  mostrarValor("sPrev", Math.round(saldo + (u.r - u.d) / 7 * 30));
+
+  // despesas por categoria
+  var porCat = {}, max = 0;
+  f.filter(function (x) { return x.tipo === "despesa"; }).forEach(function (x) { porCat[x.cat] = (porCat[x.cat] || 0) + x.valor; });
+  Object.keys(porCat).forEach(function (k) { if (porCat[k] > max) max = porCat[k]; });
+  var h = Object.keys(porCat).map(function (k) {
+    return "<div class='barra-t'>" + esc(k) + " - " + kz(porCat[k]) + "</div><div class='barra' style='width:" + Math.max(4, porCat[k] / max * 100) + "%'></div>";
+  }).join("");
+  $("barras").innerHTML = h || "<p class='nota'>Sem despesas neste filtro.</p>";
+
+  // fechos
+  $("fechos").innerHTML = fechos.slice().sort(function (a, b) { return a.data < b.data ? 1 : -1; }).map(function (x) {
+    return "<div class='mov'>" + dmy(x.data) + " - Receitas " + kz(x.r) + ", Despesas " + kz(x.d) + ", <strong>Saldo do dia " + kz(x.r - x.d) + "</strong></div>";
+  }).join("") || "<p class='nota'>Ainda não fechaste nenhum dia.</p>";
+
+  // movimentos recentes
+  var ord = f.slice().sort(function (a, b) { return a.data === b.data ? b.id - a.id : (a.data < b.data ? 1 : -1); }).slice(0, 50);
+  $("lista").innerHTML = ord.map(function (m) {
+    return "<div class='mov'>" + esc(m.desc) + " (" + esc(m.cat) + ", " + esc(m.conta) + ") - <strong>" + (m.tipo === "receita" ? "+" : "−") + kz(m.valor) + "</strong> <small>" + dmy(m.data) + "</small>" +
+      "<div class='bts'><button class='peq' onclick='editar(" + m.id + ")'>Editar</button><button class='peq' onclick='apagar(" + m.id + ")'>Apagar</button></div></div>";
+  }).join("") || "<p class='nota'>Ainda não há movimentos.</p>";
+}
+
+/* ---------- fecho diário ---------- */
+function fecharDia() {
+  var d = hoje(), s = soma(movs.filter(function (x) { return x.data === d; }));
+  if (!confirm("Fechar o dia de hoje (" + dmy(d) + ")?\nReceitas: " + kz(s.r) + "\nDespesas: " + kz(s.d))) return;
+  fechos = fechos.filter(function (x) { return x.data !== d; });
+  fechos.push({ data: d, r: s.r, d: s.d });
+  gravar(); render();
+}
+
+/* ---------- funções da versão paga ---------- */
+function soPago() { if (planoAtual !== "pago") { alert("Disponível só na versão paga."); return false; } return true; }
+function baixar(nome, texto, tipo) {
+  var b = new Blob([texto], { type: tipo }), a = document.createElement("a");
+  a.href = URL.createObjectURL(b); a.download = nome; document.body.appendChild(a); a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+}
+function exportarExcel() {
+  if (!soPago()) return;
+  var linhas = [["Data", "Descrição", "Tipo", "Categoria", "Conta", "Valor (Kz)"]];
+  filtrados().sort(function (a, b) { return a.data > b.data ? 1 : -1; }).forEach(function (m) {
+    linhas.push([dmy(m.data), m.desc, m.tipo === "receita" ? "Receita" : "Despesa", m.cat, m.conta, m.valor]);
+  });
+  var csv = linhas.map(function (l) { return l.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(";"); }).join("\r\n");
+  baixar("kwanzacontrol-movimentos.csv", "\uFEFF" + csv, "text/csv;charset=utf-8");
+}
+function imprimir(titulo, lista) {
+  var s = soma(lista), porCat = {};
+  lista.filter(function (x) { return x.tipo === "despesa"; }).forEach(function (x) { porCat[x.cat] = (porCat[x.cat] || 0) + x.valor; });
+  var linhas = lista.slice().sort(function (a, b) { return a.data > b.data ? 1 : -1; }).map(function (m) {
+    return "<tr><td>" + dmy(m.data) + "</td><td>" + esc(m.desc) + "</td><td>" + esc(m.cat) + "</td><td>" + esc(m.conta) + "</td><td>" + (m.tipo === "receita" ? "+" : "−") + kz(m.valor) + "</td></tr>";
+  }).join("") || "<tr><td colspan='5'>Sem movimentos.</td></tr>";
+  var cats = Object.keys(porCat).map(function (k) { return esc(k) + ": " + kz(porCat[k]); }).join("<br>");
+  $("relatorio").innerHTML = "<h1>" + esc(titulo) + "</h1><p><strong>" + esc(ficha.nome) + "</strong> - " + esc(ficha.dono) + (ficha.local ? " - " + esc(ficha.local) : "") + "</p>" +
+    "<p>Receitas: " + kz(s.r) + "<br>Despesas: " + kz(s.d) + "<br><strong>Saldo: " + kz(s.r - s.d) + "</strong></p>" +
+    (cats ? "<p><strong>Despesas por categoria</strong><br>" + cats + "</p>" : "") +
+    "<table><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Conta</th><th>Valor</th></tr></thead><tbody>" + linhas + "</tbody></table>" +
+    "<p style='font-size:12px;margin-top:24px'>Gerado pelo KwanzaControl em " + dmy(hoje()) + "</p>";
+  window.print();
+}
+function exportarPDF() { if (soPago()) imprimir("Relatório financeiro", filtrados()); }
+function relatorioMensal() {
+  if (!soPago()) return;
+  var m = $("mesRel").value;
+  if (!m) { alert("Escolhe o mês."); return; }
+  imprimir("Relatório mensal - " + nomeMes(m), movs.filter(function (x) { return x.data.slice(0, 7) === m; }));
+}
+function guardarCopia() {
+  if (!soPago()) return;
+  baixar("kwanzacontrol-copia-" + hoje() + ".json", JSON.stringify({ versao: 1, ficha: ficha, movs: movs, fechos: fechos }), "application/json");
+}
+$("arquivo").addEventListener("change", function (e) {
+  var f = e.target.files[0]; if (!f || !soPago()) return;
+  var r = new FileReader();
+  r.onload = function () {
+    try {
+      var d = JSON.parse(r.result);
+      if (!Array.isArray(d.movs) || !Array.isArray(d.fechos)) throw new Error("x");
+      if (!confirm("Restaurar esta cópia? Os dados atuais serão substituídos.")) return;
+      movs = d.movs; fechos = d.fechos; if (d.ficha) ficha = d.ficha;
+      gravar(); abrirApp(); alert("Cópia restaurada.");
+    } catch (err) { alert("Este ficheiro não é uma cópia válida do KwanzaControl."); }
+  };
+  r.readAsText(f); e.target.value = "";
+});
+
+$("codigo").addEventListener("keydown", function (e) { if (e.key === "Enter") entrar(); });
+try {
+  var p = sessionStorage.getItem("kc_plano");
+  if (p === "pago" || p === "gratuito") iniciar(p);
+} catch (e) {}
+</script>
 </body>
 </html>
