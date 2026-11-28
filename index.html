@@ -38,6 +38,18 @@ button.peq { padding: 10px 18px; font-size: 17px; margin: 0 8px 0 0; }
 body.pago .so-gratuito { display: none; }
 body:not(.pago) .so-pago { display: none; }
 #relatorio { display: none; }
+@media (min-width: 900px) {
+  body { max-width: 1100px; padding: 32px; }
+  header { padding: 34px; }
+  .grelha3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 22px; }
+  .grelha3 .stat { margin-bottom: 0; }
+  .cartao .grelha3 { margin-bottom: 16px; }
+  .grelha4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 16px; }
+  .grelha-form { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 16px; }
+  .grelha4 input, .grelha4 select, .grelha-form input, .grelha-form select { margin-bottom: 0; }
+  .mov .bts { display: inline-block; margin: 0 0 0 10px; }
+  .cartao-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+}
 @media print {
   body { background: #fff; padding: 0; max-width: none; }
   body > *:not(#relatorio) { display: none !important; }
@@ -97,43 +109,53 @@ body:not(.pago) .so-pago { display: none; }
   </header>
 
   <h2 id="tituloNegocio">O meu negócio</h2>
-  <div class="stat"><span>Saldo atual</span><strong id="tSaldo">0 Kz</strong></div>
-  <div class="stat"><span>Receitas</span><strong id="tRec">0 Kz</strong></div>
-  <div class="stat"><span>Despesas</span><strong class="neg" id="tDes">0 Kz</strong></div>
+  <div class="grelha3">
+    <div class="stat"><span>Saldo atual</span><strong id="tSaldo">0 Kz</strong></div>
+    <div class="stat"><span>Receitas</span><strong id="tRec">0 Kz</strong></div>
+    <div class="stat"><span>Despesas</span><strong class="neg" id="tDes">0 Kz</strong></div>
+  </div>
 
   <div class="cartao">
-    <input type="text" id="desc" placeholder="Descrição">
-    <select id="tipo" onchange="mudarTipo()">
-      <option value="receita">Receita</option>
-      <option value="despesa">Despesa</option>
-    </select>
-    <select id="cat"></select>
-    <select id="conta">
-      <option>Negócio</option>
-      <option>Pessoal</option>
-    </select>
-    <input type="number" id="valor" min="0" inputmode="decimal" placeholder="Valor em Kz">
+    <div class="grelha-form">
+      <input type="text" id="desc" placeholder="Descrição">
+      <select id="tipo" onchange="mudarTipo()">
+        <option value="receita">Receita</option>
+        <option value="despesa">Despesa</option>
+      </select>
+      <select id="cat"></select>
+      <select id="conta">
+        <option>Negócio</option>
+        <option>Pessoal</option>
+      </select>
+      <input type="number" id="valor" min="0" inputmode="decimal" placeholder="Valor em Kz">
+    </div>
     <button id="btReg" onclick="registar()">Registar</button>
     <button class="cinza" id="btCanc" onclick="limparForm()" style="display:none">Cancelar</button>
   </div>
 
   <div class="cartao">
     <h2>Resumo e filtros</h2>
-    <label for="fMes">Mês (deixa vazio para ver todos)</label>
-    <select id="fMes" onchange="render()"></select>
-    <input type="text" id="fBusca" placeholder="Pesquisar movimentos..." oninput="render()">
-    <select id="fCat" onchange="render()"></select>
-    <select id="fConta" onchange="render()">
-      <option value="">Todas as contas</option>
-      <option>Negócio</option>
-      <option>Pessoal</option>
-    </select>
-    <div class="stat"><span>Receitas</span><strong id="sRec">0 Kz</strong></div>
-    <div class="stat"><span>Despesas</span><strong class="neg" id="sDes">0 Kz</strong></div>
-    <div class="stat"><span>Saldo</span><strong id="sSaldo">0 Kz</strong></div>
-    <div class="stat"><span>Saldo do negócio</span><strong id="sNeg">0 Kz</strong></div>
-    <div class="stat"><span>Saldo pessoal</span><strong id="sPes">0 Kz</strong></div>
-    <div class="stat"><span>Previsão para 30 dias</span><strong id="sPrev">0 Kz</strong></div>
+    <label for="fMes">Filtros</label>
+    <div class="grelha4">
+      <select id="fMes" onchange="render()"></select>
+      <input type="text" id="fBusca" placeholder="Pesquisar movimentos..." oninput="render()">
+      <select id="fCat" onchange="render()"></select>
+      <select id="fConta" onchange="render()">
+        <option value="">Todas as contas</option>
+        <option>Negócio</option>
+        <option>Pessoal</option>
+      </select>
+    </div>
+    <div class="grelha3">
+      <div class="stat"><span>Receitas</span><strong id="sRec">0 Kz</strong></div>
+      <div class="stat"><span>Despesas</span><strong class="neg" id="sDes">0 Kz</strong></div>
+      <div class="stat"><span>Saldo</span><strong id="sSaldo">0 Kz</strong></div>
+    </div>
+    <div class="grelha3">
+      <div class="stat"><span>Saldo do negócio</span><strong id="sNeg">0 Kz</strong></div>
+      <div class="stat"><span>Saldo pessoal</span><strong id="sPes">0 Kz</strong></div>
+      <div class="stat"><span>Previsão para 30 dias</span><strong id="sPrev">0 Kz</strong></div>
+    </div>
     <p class="nota">Estimativa simples: mantém o ritmo dos últimos 7 dias. Não é garantia.</p>
 
     <h2>Despesas por categoria</h2>
@@ -305,7 +327,7 @@ function render() {
   var atual = $("fMes").value, meses = [];
   movs.forEach(function (m) { var k = m.data.slice(0, 7); if (meses.indexOf(k) < 0) meses.push(k); });
   meses.sort().reverse();
-  $("fMes").innerHTML = "<option value=''></option>" + meses.map(function (k) { return "<option value='" + k + "'>" + nomeMes(k) + "</option>"; }).join("");
+  $("fMes").innerHTML = "<option value=''>Todos os meses</option>" + meses.map(function (k) { return "<option value='" + k + "'>" + nomeMes(k) + "</option>"; }).join("");
   $("fMes").value = meses.indexOf(atual) > -1 ? atual : "";
 
   // totais gerais
